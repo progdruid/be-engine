@@ -138,6 +138,7 @@ auto Sen::Init(const SenInitDesc& desc) -> void {
         .imageCubeArray     = VK_TRUE,  // required by cube-array views (point-light shadow arrays)
         .tessellationShader = VK_TRUE,  // required by hull/domain stages (patch-list topologies)
         .depthClamp         = VK_TRUE,  // required by rasterizer depthClampEnable
+        .fillModeNonSolid   = VK_TRUE,  // required by SenFill::Wireframe (VK_POLYGON_MODE_LINE)
         .samplerAnisotropy  = VK_TRUE,  // required by anisotropic samplers
     };
     // 1.1 core features
