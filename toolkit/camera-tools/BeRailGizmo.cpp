@@ -1,4 +1,4 @@
-#include "RailGizmo.h"
+#include "BeRailGizmo.h"
 
 #include <string>
 #include <include-glm.h>
@@ -7,7 +7,7 @@
 #include "BeProp.h"
 #include "standard-render-machine/BeStandardRenderMachine.h"
 
-namespace RailGizmo {
+namespace BeRailGizmo {
     void DrawRail(
         BeStandardRenderMachine& machine,
         const BeRail& rail,

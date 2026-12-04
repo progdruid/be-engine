@@ -6,7 +6,7 @@ struct BeProp;
 class BeRail;
 class BeStandardRenderMachine;
 
-namespace RailGizmo {
+namespace BeRailGizmo {
     void DrawRail(
         BeStandardRenderMachine& machine,
         const BeRail& rail,

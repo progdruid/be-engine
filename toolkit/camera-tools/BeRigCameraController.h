@@ -9,7 +9,7 @@
 
 class BeCamera;
 
-class RigCameraController {
+class BeRigCameraController {
     hide
     BeCamera* _camera;
 
@@ -23,7 +23,7 @@ class RigCameraController {
     expose
     float AimDamping = 0.0f;
 
-    explicit RigCameraController(BeCamera* camera);
+    explicit BeRigCameraController(BeCamera* camera);
 
     auto AddShot(std::string name) -> BeCameraShot&;
     auto GetCurrentShot() const -> const BeCameraShot* { return _current; };

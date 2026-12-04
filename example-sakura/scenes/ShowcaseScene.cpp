@@ -3,8 +3,8 @@
 #include <include-glfw.h>
 
 #include "BeRenderPass.h"
-#include "OrbitCameraController.h"
-#include "FreeCameraController.h"
+#include "camera-tools/BeOrbitCameraController.h"
+#include "camera-tools/BeFreeCameraController.h"
 #include "BeCamera.h"
 #include "BeInput.h"
 #include "BeMaterial.h"
@@ -41,8 +41,8 @@ ShowcaseScene::~ShowcaseScene() = default;
 void ShowcaseScene::Prepare() {
     BeStandardFullScene::Prepare();
 
-    _orbitCameraController = std::make_unique<OrbitCameraController>(_camera.get());
-    _freeCameraController = std::make_unique<FreeCameraController>(_camera.get());
+    _orbitCameraController = std::make_unique<BeOrbitCameraController>(_camera.get());
+    _freeCameraController = std::make_unique<BeFreeCameraController>(_camera.get());
 }
 
 auto ShowcaseScene::DefineSettings() -> void {

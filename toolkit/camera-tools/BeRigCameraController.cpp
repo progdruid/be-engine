@@ -1,4 +1,4 @@
-#include "RigCameraController.h"
+#include "BeRigCameraController.h"
 
 #include <algorithm>
 #include <cmath>
@@ -14,15 +14,15 @@ namespace {
     }
 }
 
-RigCameraController::RigCameraController(BeCamera* camera)
+BeRigCameraController::BeRigCameraController(BeCamera* camera)
     : _camera(camera)
 {}
 
-auto RigCameraController::AddShot(std::string name) -> BeCameraShot& {
+auto BeRigCameraController::AddShot(std::string name) -> BeCameraShot& {
     return _shots[std::move(name)];
 }
 
-auto RigCameraController::Play(const std::string& name, bool loop, float speed) -> void {
+auto BeRigCameraController::Play(const std::string& name, bool loop, float speed) -> void {
     const auto it = _shots.find(name);
     if (it == _shots.end()) return;
     _current = &it->second;
@@ -32,30 +32,30 @@ auto RigCameraController::Play(const std::string& name, bool loop, float speed) 
     _playing = true;
 }
 
-auto RigCameraController::Pause() -> void {
+auto BeRigCameraController::Pause() -> void {
     _playing = false;
 }
 
-auto RigCameraController::Resume() -> void {
+auto BeRigCameraController::Resume() -> void {
     _playing = true;
 }
 
-auto RigCameraController::Stop() -> void {
+auto BeRigCameraController::Stop() -> void {
     _playing = false;
     _t = 0.0f;
 }
 
-auto RigCameraController::Seek(float seconds) -> void {
+auto BeRigCameraController::Seek(float seconds) -> void {
     be_assert(_current);
     _t = glm::clamp(seconds, 0.0f, _current->Duration());
 }
 
-auto RigCameraController::IsFinished() const -> bool {
+auto BeRigCameraController::IsFinished() const -> bool {
     be_assert(_current);
     return !_loop && _t >= _current->Duration();
 }
 
-auto RigCameraController::Update(float deltaTime) -> void {
+auto BeRigCameraController::Update(float deltaTime) -> void {
     if (!_playing || !_current) return;
 
     const float duration = _current->Duration();

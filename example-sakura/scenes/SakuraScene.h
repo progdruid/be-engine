@@ -8,9 +8,9 @@
 #include "FpsCounter.h"
 
 struct BeProp;
-class OrbitCameraController;
-class FreeCameraController;
-class RigCameraController;
+class BeOrbitCameraController;
+class BeFreeCameraController;
+class BeRigCameraController;
 class BeMaterial;
 
 struct SakuraSceneSettings {
@@ -46,8 +46,8 @@ class SakuraScene : public BeStandardFullScene {
     SakuraSceneSettings Settings;
 
     hide
-    std::unique_ptr<OrbitCameraController> _orbitCameraController;
-    std::unique_ptr<FreeCameraController> _freeCameraController;
+    std::unique_ptr<BeOrbitCameraController> _orbitCameraController;
+    std::unique_ptr<BeFreeCameraController> _freeCameraController;
     int _cameraMode = 0;
 
     std::shared_ptr<BeMaterial> _dofMaterial;

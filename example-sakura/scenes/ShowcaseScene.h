@@ -7,15 +7,15 @@
 #include "standard-game/BeStandardFullScene.h"
 #include "standard-game/Components.h"
 
-class OrbitCameraController;
-class FreeCameraController;
+class BeOrbitCameraController;
+class BeFreeCameraController;
 class BeStandardRenderMachine;
 class BeMaterial;
 
 class ShowcaseScene : public BeStandardFullScene {
     hide
-    std::unique_ptr<OrbitCameraController> _orbitCameraController;
-    std::unique_ptr<FreeCameraController> _freeCameraController;
+    std::unique_ptr<BeOrbitCameraController> _orbitCameraController;
+    std::unique_ptr<BeFreeCameraController> _freeCameraController;
     bool _useOrbitCamera = true;
     bool _animatedTransitions = true;
     bool _pixelationEnabled = true;

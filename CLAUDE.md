@@ -39,6 +39,7 @@ be-engine/
 │   ├── standard-render-machine/  # Deferred rendering pipeline (SRM)
 │   ├── standard-game/  # BeStandardGame app loop + BeStandardBaseScene/FullScene framework
 │   ├── coroutine/      # Unity-style BeCoroutine + BeCoroutineScheduler
+│   ├── camera-tools/   # Free/orbit/rig camera controllers, BeRail, BeTrack, BeCameraShot, BeRailGizmo
 │   ├── assimp-import/  # BeAssimpImporter: Assimp-based model loading
 │   ├── scenes/         # BeScene base + BeSceneManager
 │   ├── lua/            # BeLuaState + BeLuaValue: Lua data reading

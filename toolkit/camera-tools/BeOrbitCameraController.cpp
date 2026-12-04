@@ -1,11 +1,11 @@
-#include "OrbitCameraController.h"
+#include "BeOrbitCameraController.h"
 
 #include <include-glfw.h>
 
 #include "BeCamera.h"
 #include "BeInput.h"
 
-OrbitCameraController::OrbitCameraController(
+BeOrbitCameraController::BeOrbitCameraController(
     BeCamera* camera,
     const glm::vec3& lookTarget,
     float initialRadius,
@@ -20,7 +20,7 @@ OrbitCameraController::OrbitCameraController(
     , _targetHeight(lookTarget.y)
 {}
 
-auto OrbitCameraController::Update(float deltaTime, BeInput* input) -> void {
+auto BeOrbitCameraController::Update(float deltaTime, BeInput* input) -> void {
     if (input->GetKeyDown(GLFW_KEY_RIGHT)) SpeedMultiplier += SpeedStep;
     if (input->GetKeyDown(GLFW_KEY_LEFT))  SpeedMultiplier -= SpeedStep;
     if (input->GetKeyDown(GLFW_KEY_SPACE)) SpeedMultiplier = 0;

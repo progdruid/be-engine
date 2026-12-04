@@ -6,7 +6,7 @@
 class BeCamera;
 class BeInput;
 
-class OrbitCameraController {
+class BeOrbitCameraController {
     expose
     float OrbitSpeed  = 0.3f;
     float SpeedMultiplier = 1.0f;
@@ -16,7 +16,7 @@ class OrbitCameraController {
     float RadiusSmoothSpeed = 10.0f;
     float HeightSpeed = 5.0f;
 
-    explicit OrbitCameraController(
+    explicit BeOrbitCameraController(
         BeCamera* camera,
         const glm::vec3& lookTarget = { 0.f, 0.f, 0.f },
         float initialRadius  = 7.0f,
