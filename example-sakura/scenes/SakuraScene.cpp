@@ -17,8 +17,6 @@
 #include "BeCamera.h"
 #include "BeInput.h"
 #include "BeMaterial.h"
-#include "BeMeshPrimitives.h"
-#include "BeProp.h"
 #include "BeTexture.h"
 #include "BeShader.h"
 #include "standard-game/BeStandardGame.h"
@@ -55,65 +53,9 @@ auto SakuraScene::DefineAssets() -> void {
     _machine->DeclareTextureTarget("Sakura_Tonemapper",      SenFormat::R11G11B10_Float);
     _machine->DeclareTextureTarget("Sakura_FXAA",            SenFormat::R11G11B10_Float);
     
-    const auto pbrShader = BeShaderLibrary::GetShader("standard-pbr");
-    const auto phongShader = BeShaderLibrary::GetShader("standard-phong");
-    const auto checkerboardShader = BeShaderLibrary::GetShader("checkerboard");
-    
-    const auto cube = _machine->CreateProp(BeMeshPrimitives::Cube(), checkerboardShader, "geometry-main");
-    cube->Surfaces[0].Material->SetTexture("DiffuseTexture",
-        BeTexture::Create("Sakura_Checkerboard")
-        .LoadFromFile("assets/checkerboard.png")
-        .AddToRegistry(_assetRegistry)
-        .Build()
-    );
-    
-    const auto emissiveCube = _machine->CreateProp(BeMeshPrimitives::Cube(), pbrShader, "geometry-main");
-    emissiveCube->Surfaces[0].Material->SetFloat3("EmissiveColor", glm::vec3(1.f) * 4.0f);
-
-    const auto moon = _machine->CreateProp(BeMeshPrimitives::Cube(), pbrShader, "geometry-main");
-    moon->Surfaces[0].Material->SetFloat3("EmissiveColor", glm::vec3(0.7f, 0.7f, 0.99f) * 10.0f);
-
-    const auto testSphere = _machine->CreateProp(BeMeshPrimitives::Sphere(), pbrShader, "geometry-main");
-    testSphere->Surfaces[0].Material->SetFloat3("BaseColor", glm::vec3(0.8f, 0.3f, 0.1f));
-    testSphere->Surfaces[0].Material->SetFloat1("Metallic", 0.8f);
-    testSphere->Surfaces[0].Material->SetFloat1("Roughness", 0.5f);
-
-    const auto anvil = _machine->LoadProp("assets/anvil/scene.gltf", pbrShader);
-    anvil->Surfaces[0].Material->SetSampler("InputSampler", BeShaderLibrary::GetSampler("point-clamp"));
-
-    const auto sakura = _machine->LoadProp("assets/sakura/scene.gltf", pbrShader);
-    sakura->Surfaces[0].Material->SetSampler("InputSampler", BeShaderLibrary::GetSampler("linear-wrap"));
-
-    const auto sakura2 = _machine->LoadProp("assets/stylized_sakura_tree.glb", pbrShader);
-
-    const auto axe = _machine->LoadProp("assets/pixel_molten_axe/scene.gltf",phongShader,BeSRMLightingModel::Phong);
-    for (const auto& surface : axe->Surfaces) {
-        surface.Material->SetSampler("InputSampler", BeShaderLibrary::GetSampler("point-clamp"));
-        surface.Material->SetFloat3("EmissiveColor", glm::vec3(6.0f));
-    }
-
-    const auto katana = _machine->LoadProp("assets/cyberpunk_katana/scene.gltf", pbrShader);
-    for (const auto& surface : katana->Surfaces) {
-        surface.Material->SetFloat3("EmissiveColor", glm::vec3(6.0f));
-        surface.Material->SetFloat1("Metallic", 0.01f);
-    }
-    
-    const auto rustySphere = _machine->LoadProp("assets/rusty-sphere/scene.gltf", pbrShader);
-    const auto compass = _machine->LoadProp("assets/stylized_magic_compass/scene.gltf", pbrShader);
-    const auto book = _machine->LoadProp("assets/book/scene.gltf", pbrShader);
-    
-    _assetRegistry.AddProp("cube", cube);
-    _assetRegistry.AddProp("emissiveCube", emissiveCube);
-    _assetRegistry.AddProp("moon", moon);
-    _assetRegistry.AddProp("testSphere", testSphere);
-    _assetRegistry.AddProp("anvil", anvil);
-    _assetRegistry.AddProp("sakura", sakura);
-    _assetRegistry.AddProp("sakura2", sakura2);
-    _assetRegistry.AddProp("axe", axe);
-    _assetRegistry.AddProp("katana", katana);
-    _assetRegistry.AddProp("rusty-sphere", rustySphere);
-    _assetRegistry.AddProp("compass", compass);
-    _assetRegistry.AddProp("book", book);
+    BeLuaState assetsLua;
+    assetsLua.DoFile("assets/lua-scenes/sakura_assets.lua");
+    ApplyLuaAssets(assetsLua.Call("makeAssets"));
 }
 
 auto SakuraScene::DefineSettings() -> void {

@@ -24,6 +24,29 @@ function makeSettings()
     }
 end
 
+----@modifiable
+--srmSettings.default = {
+--    shadow     = { bias = 16.0 / 100000.0 },
+--    ibl        = { maxSampleRadiance = 100.0 },
+--    skybox     = { clampRadiance = 0.0 },
+--    bloom      = { threshold = 2.5, knee = 0.7, intensity = 0.7, clamp = 4.0, upsampleRadius = 1.0 },
+--    tonemapper = { exposure = 0.25, contrast = 1.70 },
+--}
+--
+----@modifiable
+--scenes.sakura1 = {
+--    cube = { },
+--    light = { },
+--}
+--
+----@modifiable
+--props.moon = {
+--    mesh = "@primitive-cube",
+--    shader = "standard-pbr",
+--    surfaces = {
+--        { EmissiveColor = {7.0, 7.0, 9.9} }
+--    }
+--}
 
 function makeBase(data)
     local objects = data.Objects
