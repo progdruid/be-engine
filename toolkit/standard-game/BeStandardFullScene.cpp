@@ -265,31 +265,35 @@ auto BeStandardFullScene::ApplyLuaAssets(const BeLuaValue& assets) -> void {
         }
         const auto shader = BeShaderLibrary::GetShader(*shaderName);
 
-        const auto meshDef = propDef["mesh"];
         std::shared_ptr<BeProp> prop;
 
-        if (const auto file = meshDef["file"].Get<std::string>()) {
-            const auto model = meshDef["lighting"].GetOr(std::string("pbr")) == "phong"
+        if (const auto file = propDef["file"].Get<std::string>()) {
+            const auto model = propDef["lighting"].GetOr(std::string("pbr")) == "phong"
                 ? BeSRMLightingModel::Phong
                 : BeSRMLightingModel::PBR;
             prop = _machine->LoadProp(*file, shader, model);
         }
         else {
-            const auto primitive = meshDef["primitive"].GetOr(std::string("cube"));
+            const auto primitive = propDef["primitive"].GetOr(std::string("cube"));
             std::shared_ptr<BeMeshData> mesh;
             if (primitive == "plane") {
-                mesh = BeMeshPrimitives::Plane(meshDef["subdivisions"].GetOr(1u));
+                mesh = BeMeshPrimitives::Plane(propDef["subdivisions"].GetOr(1u));
             } else if (primitive == "sphere") {
-                mesh = BeMeshPrimitives::Sphere(meshDef["rings"].GetOr(16u), meshDef["segments"].GetOr(32u));
+                mesh = BeMeshPrimitives::Sphere(propDef["rings"].GetOr(16u), propDef["segments"].GetOr(32u));
             } else {
                 mesh = BeMeshPrimitives::Cube();
             }
             prop = _machine->CreateProp(mesh, shader, propDef["material"].GetOr(std::string("geometry-main")));
         }
 
-        for (const auto& [key, value] : propDef["set"].Pairs()) {
-            for (const auto& surface : prop->Surfaces) {
-                ApplyMaterialSet(*surface.Material, key, value);
+        const auto set = propDef["set"];
+        for (size_t i = 0; i < prop->Surfaces.size(); i++) {
+            auto& material = *prop->Surfaces[i].Material;
+            for (const auto& [key, value] : set.Pairs()) {
+                ApplyMaterialSet(material, key, value);
+            }
+            for (const auto& [key, value] : set[static_cast<int>(i) + 1].Pairs()) {
+                ApplyMaterialSet(material, key, value);
             }
         }
 
